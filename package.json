@@ -1,0 +1,39 @@
+{
+  "name": "void-sweep-fps",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "start": "npm run build && electron .",
+    "dist:win": "npm run build && electron-builder --win portable zip"
+  },
+  "dependencies": {
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12",
+    "vite": "^6.2.0"
+  },
+  "build": {
+    "appId": "com.skirtmodz.voidsweep",
+    "productName": "Void Sweep",
+    "asar": true,
+    "files": [
+      "dist/**/*",
+      "electron-main.cjs",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist-installer"
+    },
+    "win": {
+      "target": ["portable", "zip"]
+    },
+    "portable": {
+      "artifactName": "Void-Sweep-Portable.exe"
+    }
+  }
+}
